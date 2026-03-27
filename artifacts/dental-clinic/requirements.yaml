@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For smooth page transitions and beautiful scroll-reveal animations"
+  "@emailjs/browser": "For sending emails directly from the frontend without a backend"
+  "react-hook-form": "For robust form state management and validation"
+  "@hookform/resolvers": "For Zod schema validation integration"
+  "zod": "For schema-based form validation"
+
+images:
+  - path: "artifacts/dental-clinic/public/images/hero-clinic.png"
+    description: "A bright, modern, and pristine dental clinic interior with sunlight streaming through large windows, soft blue and white tones, very clean and welcoming, high-end medical facility."
+    aspect_ratio: "16:9"
+  - path: "artifacts/dental-clinic/public/images/doctor-portrait.png"
+    description: "A friendly, professional female Indian dentist wearing a clean white lab coat and a subtle light blue scrub underneath, smiling warmly with perfect teeth, light blurred clinic background."
+    aspect_ratio: "1:1"
+  - path: "artifacts/dental-clinic/public/images/abstract-blue-wave.png"
+    description: "Abstract soft flowing waves in calming medical blue and teal colors on a white background, smooth gradients, subtle depth."
+    aspect_ratio: "16:9"
+
+notes:
+  - Frontend-only application, no backend API calls needed.
+  - Using EmailJS for form submissions (Contact, Booking, Feedback). Placeholder credentials are used.
+  - Using static data array for treatments and prices as requested.
