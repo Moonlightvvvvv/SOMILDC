@@ -6,7 +6,7 @@ export const CLINIC_INFO = {
   displayPhone: "+91 8591434914",
   email: "info@smilecare.com",
   address: "123 Dental Street, Health Colony, Mumbai - 400001",
-  timing: "Mon - Sat: 9:00 AM - 7:00 PM | Sunday: Closed",
+  timing: "Mon - Sat: 6:30 PM - 10:00 PM | Sunday: Closed",
   whatsappMessageTemplate: "Hello Doctor, I want to book an appointment.",
 };
 
