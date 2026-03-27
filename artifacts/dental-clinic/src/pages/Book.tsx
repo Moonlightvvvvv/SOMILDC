@@ -28,16 +28,17 @@ const MONTHS = [
 ];
 
 const ALL_TIME_SLOTS = [
-  "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
-  "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM",
+  "6:30 PM", "7:00 PM", "7:30 PM",
+  "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM",
 ];
 
 function getAvailableSlots(dateStr: string): string[] {
   if (!dateStr) return ALL_TIME_SLOTS;
   const day = new Date(dateStr + "T00:00:00").getDay();
-  if (day === 1) return ALL_TIME_SLOTS.filter((_, i) => i >= 3);
+  // Monday: first slot typically booked
+  if (day === 1) return ALL_TIME_SLOTS.filter((_, i) => i >= 1);
+  // Friday: last slot typically booked
   if (day === 5) return ALL_TIME_SLOTS.filter((_, i) => i <= 5);
-  if (day === 3) return ALL_TIME_SLOTS.filter((_, i) => i !== 2 && i !== 5);
   return ALL_TIME_SLOTS;
 }
 

@@ -29,9 +29,23 @@ export function Chatbot() {
 
   const generateResponse = (query: string): string => {
     const q = query.toLowerCase();
-    
-    if (q.includes("time") || q.includes("hour") || q.includes("open") || q.includes("close")) {
-      return `Our timings are: ${CLINIC_INFO.timing}`;
+
+    const isClinicOpenNow = (): boolean => {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const totalMins = h * 60 + m;
+      return totalMins >= 18 * 60 + 30 && totalMins < 22 * 60;
+    };
+
+    if (q.includes("open now") || q.includes("are you open") || q.includes("currently open")) {
+      return isClinicOpenNow()
+        ? "Yes, we are currently open! 🟢 Feel free to come in or book an appointment."
+        : "We are currently closed. 🔴 Our timing is 6:30 PM to 10:00 PM (Mon – Sat). We'd love to see you during those hours!";
+    }
+
+    if (q.includes("time") || q.includes("hour") || q.includes("timing") || q.includes("when") || q.includes("open") || q.includes("close") || q.includes("schedule")) {
+      return "Our clinic is open from 6:30 PM to 10:00 PM, Monday to Saturday. We are closed on Sundays.";
     }
     if (q.includes("treat") || q.includes("service") || q.includes("do you do")) {
       const topTreatments = TREATMENTS.slice(0, 5).map(t => t.name).join(", ");
@@ -73,10 +87,10 @@ export function Chatbot() {
   };
 
   const presetQuestions = [
+    "Are you open now?",
     "What are your timings?",
     "Show me treatments",
     "How much does it cost?",
-    "Book appointment"
   ];
 
   return (
