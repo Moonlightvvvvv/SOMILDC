@@ -17,6 +17,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { DOCTOR_INFO, CLINIC_INFO } from "@/data/constants";
+import { useUpdates } from "@/hooks/use-updates";
 import { useState } from "react";
 import {
   Dialog,
@@ -29,6 +30,7 @@ import {
 export default function Home() {
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [upiCopied, setUpiCopied] = useState(false);
+  const { updates } = useUpdates();
 
   const UPI_ID = "tanutapase@okicici";
   const UPI_NAME = "Tanu%20Dental%20Care";
