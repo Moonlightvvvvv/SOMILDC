@@ -8,6 +8,9 @@ import {
   Award,
   Heart,
   HeartHandshake,
+  Users,
+  BadgeCheck,
+  ThumbsUp,
 } from "lucide-react";
 import { DOCTOR_INFO, CLINIC_INFO } from "@/data/constants";
 import { useState } from "react";
@@ -150,6 +153,56 @@ export default function Home() {
                 </div>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-14 bg-white border-y border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              {
+                icon: <Users className="w-7 h-7 text-primary" />,
+                number: "500+",
+                label: "Happy Patients",
+                bg: "bg-blue-50",
+              },
+              {
+                icon: <BadgeCheck className="w-7 h-7 text-emerald-500" />,
+                number: "1000+",
+                label: "Treatments Done",
+                bg: "bg-emerald-50",
+              },
+              {
+                icon: <Award className="w-7 h-7 text-amber-500" />,
+                number: "5+",
+                label: "Years Experience",
+                bg: "bg-amber-50",
+              },
+              {
+                icon: <ThumbsUp className="w-7 h-7 text-violet-500" />,
+                number: "98%",
+                label: "Patient Satisfaction",
+                bg: "bg-violet-50",
+              },
+            ].map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                whileHover={{ y: -6, scale: 1.04 }}
+                className="flex flex-col items-center text-center bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all cursor-default"
+              >
+                <div className={`w-14 h-14 ${stat.bg} rounded-2xl flex items-center justify-center mb-4 shadow-sm`}>
+                  {stat.icon}
+                </div>
+                <p className="text-3xl font-extrabold text-slate-900 mb-1">{stat.number}</p>
+                <p className="text-sm font-medium text-slate-500">{stat.label}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
