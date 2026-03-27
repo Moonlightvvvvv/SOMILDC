@@ -56,12 +56,24 @@ export default function Feedback() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-display">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.55 }}
+            className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-display"
+          >
             Patient <span className="text-primary">Feedback</span>
-          </h1>
-          <p className="text-lg text-slate-600">
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-lg text-slate-600"
+          >
             Your feedback helps us improve our services and continue providing the best dental care.
-          </p>
+          </motion.p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
@@ -127,12 +139,14 @@ export default function Feedback() {
                   ></textarea>
                 </div>
 
-                <button
+                <motion.button
                   type="submit" disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-all shadow-md disabled:opacity-70"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-colors shadow-md disabled:opacity-70"
                 >
                   {isSubmitting ? "Submitting..." : "Submit Feedback"}
-                </button>
+                </motion.button>
               </form>
             )}
           </div>
@@ -148,6 +162,7 @@ export default function Feedback() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
+                  whileHover={{ scale: 1.03, y: -4 }}
                   className="bg-white rounded-2xl p-6 shadow-md border border-slate-100"
                 >
                   <div className="flex justify-between items-start mb-4">

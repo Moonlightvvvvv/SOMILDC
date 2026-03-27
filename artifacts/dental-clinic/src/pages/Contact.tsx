@@ -50,21 +50,34 @@ export default function Contact() {
         
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.h1 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.55 }}
             className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-display"
           >
             Get in <span className="text-primary">Touch</span>
           </motion.h1>
-          <p className="text-lg text-slate-600">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-lg text-slate-600"
+          >
             Have a question or need to schedule an emergency appointment? We're here to help.
-          </p>
+          </motion.p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
           {contactCards.map((card, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.1 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: idx * 0.12 }}
+              whileHover={{ scale: 1.04, y: -6 }}
               className="bg-white rounded-2xl p-8 text-center shadow-lg shadow-slate-200/50 border border-slate-100"
             >
               <div className="w-14 h-14 bg-blue-50 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
@@ -93,13 +106,15 @@ export default function Contact() {
               <p className="text-lg text-slate-700 leading-relaxed mb-8">
                 {CLINIC_INFO.address}
               </p>
-              <a 
+              <motion.a 
                 href={`https://maps.google.com/?q=${encodeURIComponent(CLINIC_INFO.address)}`} 
                 target="_blank" rel="noopener noreferrer"
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.96 }}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl font-medium hover:bg-primary transition-colors"
               >
                 Open in Google Maps
-              </a>
+              </motion.a>
             </div>
           </div>
 
@@ -142,12 +157,14 @@ export default function Contact() {
                     placeholder="How can we help you?"
                   ></textarea>
                 </div>
-                <button
+                <motion.button
                   type="submit" disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-70"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-colors shadow-md flex items-center justify-center gap-2 disabled:opacity-70"
                 >
                   {isSubmitting ? "Sending..." : <><Send className="w-5 h-5" /> Send Message</>}
-                </button>
+                </motion.button>
               </form>
             )}
           </div>

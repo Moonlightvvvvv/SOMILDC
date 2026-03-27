@@ -38,7 +38,7 @@ export function Navbar() {
               <span className="font-display font-bold text-xl">S</span>
             </div>
             <span className="font-display font-bold text-xl tracking-tight text-slate-800">
-              Smile<span className="text-primary">Care</span>
+              S D C<span className="text-primary"></span>
             </span>
           </Link>
 
