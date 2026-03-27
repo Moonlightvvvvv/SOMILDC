@@ -11,6 +11,10 @@ import {
   Users,
   BadgeCheck,
   ThumbsUp,
+  Copy,
+  CheckCheck,
+  QrCode,
+  Smartphone,
 } from "lucide-react";
 import { DOCTOR_INFO, CLINIC_INFO } from "@/data/constants";
 import { useState } from "react";
@@ -24,16 +28,29 @@ import {
 
 export default function Home() {
   const [isDonationOpen, setIsDonationOpen] = useState(false);
-  const [donationAmount, setDonationAmount] = useState<string>("500");
-  const [donationSuccess, setDonationSuccess] = useState(false);
+  const [upiCopied, setUpiCopied] = useState(false);
 
-  const handleDonate = (e: React.FormEvent) => {
-    e.preventDefault();
-    setDonationSuccess(true);
-    setTimeout(() => {
-      setIsDonationOpen(false);
-      setDonationSuccess(false);
-    }, 3000);
+  const UPI_ID = "tanutapase@okicici";
+  const UPI_NAME = "Tanu%20Dental%20Care";
+
+  const copyUpiId = async () => {
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+    } catch {
+      const el = document.createElement("textarea");
+      el.value = UPI_ID;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+    }
+    setUpiCopied(true);
+    setTimeout(() => setUpiCopied(false), 2500);
+  };
+
+  const openUpiPayment = (amount: number) => {
+    const upiUrl = `upi://pay?pa=${UPI_ID}&pn=${UPI_NAME}&am=${amount}&cu=INR`;
+    window.location.href = upiUrl;
   };
 
   const features = [
@@ -366,77 +383,99 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Donation Dialog */}
+      {/* Donation Dialog — UPI Payment */}
       <Dialog open={isDonationOpen} onOpenChange={setIsDonationOpen}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-2xl border-0">
-          {donationSuccess ? (
-            <div className="p-10 text-center">
-              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Heart className="w-10 h-10 text-green-500 fill-current" />
+        <DialogContent className="sm:max-w-lg p-0 overflow-hidden rounded-3xl border-0 shadow-2xl">
+          {/* Header */}
+          <div className="bg-gradient-to-br from-primary to-accent p-7 text-center text-white relative overflow-hidden">
+            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", backgroundSize: "24px 24px" }} />
+            <div className="relative z-10">
+              <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/30">
+                <HeartHandshake className="w-7 h-7 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                Thank You!
-              </h3>
-              <p className="text-slate-600">
-                Your generous donation will bring a smile to someone in need.
+              <DialogTitle className="text-2xl font-bold text-white mb-1">
+                Donate via UPI
+              </DialogTitle>
+              <DialogDescription className="text-blue-100 text-sm">
+                100% of your donation goes to help poor patients.
+              </DialogDescription>
+            </div>
+          </div>
+
+          <div className="p-6 space-y-5 bg-white">
+            {/* UPI ID Display */}
+            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">UPI ID</p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xl font-extrabold text-slate-900 tracking-tight">{UPI_ID}</p>
+                <motion.button
+                  type="button"
+                  onClick={copyUpiId}
+                  whileHover={{ scale: 1.06 }}
+                  whileTap={{ scale: 0.92 }}
+                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all shrink-0 ${
+                    upiCopied
+                      ? "bg-green-500 text-white"
+                      : "bg-primary text-white hover:bg-primary/90"
+                  }`}
+                >
+                  {upiCopied ? (
+                    <><CheckCheck className="w-4 h-4" /> Copied!</>
+                  ) : (
+                    <><Copy className="w-4 h-4" /> Copy</>
+                  )}
+                </motion.button>
+              </div>
+            </div>
+
+            {/* Quick Donate Buttons */}
+            <div>
+              <p className="text-sm font-semibold text-slate-700 mb-3 flex items-center gap-1.5">
+                <Smartphone className="w-4 h-4 text-primary" />
+                Tap to open UPI app &amp; pay instantly
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                {[50, 100, 500].map((amt) => (
+                  <motion.button
+                    key={amt}
+                    type="button"
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.94 }}
+                    onClick={() => openUpiPayment(amt)}
+                    className="py-4 rounded-2xl bg-primary text-white font-bold text-lg shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors flex flex-col items-center gap-0.5"
+                  >
+                    <span className="text-xs font-semibold opacity-75">Donate</span>
+                    ₹{amt}
+                  </motion.button>
+                ))}
+              </div>
+              <p className="text-xs text-slate-400 text-center mt-2">
+                Opens Google Pay, PhonePe, Paytm, or any UPI app
               </p>
             </div>
-          ) : (
-            <>
-              <div className="bg-gradient-to-r from-primary to-accent p-8 text-center text-white relative">
-                <HeartHandshake className="w-12 h-12 mx-auto mb-4 opacity-80" />
-                <DialogTitle className="text-2xl font-bold font-display text-white">
-                  Make a Difference
-                </DialogTitle>
-                <DialogDescription className="text-blue-50 mt-2">
-                  Choose an amount to donate.
-                </DialogDescription>
+
+            {/* QR Code Placeholder */}
+            <div className="border-2 border-dashed border-slate-200 rounded-2xl p-5 flex items-center gap-5">
+              <div className="w-20 h-20 bg-slate-100 rounded-xl flex flex-col items-center justify-center shrink-0 border border-slate-200">
+                <QrCode className="w-9 h-9 text-slate-400 mb-1" />
+                <span className="text-xs text-slate-400 font-medium">QR Code</span>
               </div>
-              <form onSubmit={handleDonate} className="p-6">
-                <div className="grid grid-cols-3 gap-3 mb-6">
-                  {["100", "500", "1000"].map((amt) => (
-                    <button
-                      key={amt}
-                      type="button"
-                      onClick={() => setDonationAmount(amt)}
-                      className={`py-3 rounded-xl border-2 font-semibold transition-all ${
-                        donationAmount === amt
-                          ? "border-primary bg-primary/5 text-primary"
-                          : "border-slate-200 text-slate-600 hover:border-primary/50"
-                      }`}
-                    >
-                      ₹{amt}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="mb-8">
-                  <label className="block text-sm font-medium text-slate-700 mb-2">
-                    Custom Amount (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min="1"
-                    value={donationAmount}
-                    onChange={(e) => setDonationAmount(e.target.value)}
-                    className="w-full p-4 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-medium text-lg transition-colors"
-                    required
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
-                >
-                  Donate ₹{donationAmount || "0"} Securely
-                </button>
-                <p className="text-center text-xs text-slate-500 mt-4 flex items-center justify-center gap-1">
-                  <ShieldCheck className="w-3 h-3" /> No payment gateway
-                  integrated yet (UI Demo)
+              <div>
+                <p className="font-bold text-slate-800 mb-0.5">Scan &amp; Pay</p>
+                <p className="text-sm text-slate-500">
+                  Scan the QR code with any UPI app — Google Pay, PhonePe, Paytm, BHIM &amp; more.
                 </p>
-              </form>
-            </>
-          )}
+              </div>
+            </div>
+
+            {/* Trust message */}
+            <div className="flex items-start gap-3 bg-green-50 border border-green-100 rounded-2xl p-4">
+              <ShieldCheck className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+              <p className="text-sm text-green-800 font-medium">
+                <span className="font-bold">100% transparent.</span> Every rupee you donate directly funds free or subsidised dental treatments for patients who cannot afford care.
+              </p>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
