@@ -1,11 +1,12 @@
 // Centralized Data Configuration for easy editing
 
 export const CLINIC_INFO = {
-  name: "SmileCare Dental Clinic",
+  name: "Somil Dental Clinic",
   phone: "918591434914", // Format for WhatsApp link
   displayPhone: "+91 8591434914",
-  email: "info@smilecare.com",
-  address: "123 Dental Street, Health Colony, Mumbai - 400001",
+  email: "somilg449@gmail.com",
+  address:
+    "Chawl bazar ward, Jai Ambika nagar, near Rolex hotel, Halav Pool, Kunchi kurway, Mumbai, Maharashtra 400070",
   timing: "Mon - Sat: 6:30 PM - 10:00 PM | Sunday: Closed",
   whatsappMessageTemplate: "Hello Doctor, I want to book an appointment.",
 };
@@ -15,7 +16,7 @@ export const DOCTOR_INFO = {
   qualifications: "BDS (JJ College)",
   experience: "10+ Years Experience",
   description:
-    "Dr.Somil is a highly skilled endodontist dedicated to providing pain-free root canal treatments and comprehensive dental care. She believes in a patient-first approach, ensuring comfort and excellent results.",
+    "Dr.Somil is a highly skilled endodontist dedicated to providing pain-free root canal treatments and comprehensive dental care. He believes in a patient-first approach, ensuring comfort and excellent results.",
   specializations: [
     "Root Canal Treatment",
     "Cosmetic Dentistry",
@@ -42,7 +43,7 @@ export const TREATMENTS = [
   {
     id: "extraction",
     name: "Tooth Extraction",
-    price: 800,
+    price: 500,
     description: "Safe and painless removal of damaged teeth.",
     icon: "Activity",
   },
@@ -56,35 +57,35 @@ export const TREATMENTS = [
   {
     id: "filling",
     name: "Dental Filling",
-    price: 600,
+    price: 500,
     description: "Tooth-colored composite restorations for cavities.",
     icon: "Droplets",
   },
   {
     id: "whitening",
     name: "Teeth Whitening",
-    price: 2000,
+    price: 500,
     description: "Advanced bleaching for a brighter, confident smile.",
     icon: "Sun",
   },
   {
     id: "braces",
     name: "Braces / Orthodontics",
-    price: 15000,
+    price: 20000,
     description: "Straighten your teeth and correct your bite.",
     icon: "Maximize",
   },
   {
     id: "crown",
     name: "Dental Crown",
-    price: 5000,
+    price: 1500,
     description: "Ceramic caps to restore tooth shape and strength.",
     icon: "Crown",
   },
   {
     id: "implant",
     name: "Dental Implant",
-    price: 20000,
+    price: 10000,
     description: "Permanent replacement for missing teeth.",
     icon: "Anchor",
   },
