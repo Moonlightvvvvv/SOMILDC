@@ -15,7 +15,7 @@ export function Footer() {
                 <span className="font-display font-bold text-xl">S</span>
               </div>
               <span className="font-display font-bold text-xl tracking-tight text-white">
-                Smile<span className="text-primary">Care</span>
+                SDC<span className="text-primary"></span>
               </span>
             </Link>
             <p className="text-slate-400 leading-relaxed mb-6">
@@ -71,7 +71,7 @@ export function Footer() {
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-white mb-1">Monday - Saturday</p>
-                  <p className="text-slate-400 mb-3">9:00 AM - 7:00 PM</p>
+                  <p className="text-slate-400 mb-3">6:30 PM - 10:00 PM</p>
                   
                   <p className="font-medium text-white mb-1">Sunday</p>
                   <p className="text-slate-400">Closed for Maintenance</p>

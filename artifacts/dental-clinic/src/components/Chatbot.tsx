@@ -12,7 +12,7 @@ type Message = {
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { id: "1", text: "Hello! 👋 I'm the SmileCare Assistant. How can I help you today?", isBot: true }
+    { id: "1", text: "Hello! 👋 I'm the SDC Assistant. How can I help you today?", isBot: true }
   ]);
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);

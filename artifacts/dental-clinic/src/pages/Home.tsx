@@ -142,7 +142,7 @@ export default function Home() {
                     />
                   ))}
                 </div>
-                <p>Trusted by 5000+ Happy Patients</p>
+                <p>Trusted by 500+ Happy Patients</p>
               </div>
             </motion.div>
 
@@ -215,11 +215,17 @@ export default function Home() {
                 whileHover={{ y: -6, scale: 1.04 }}
                 className="flex flex-col items-center text-center bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all cursor-default"
               >
-                <div className={`w-14 h-14 ${stat.bg} rounded-2xl flex items-center justify-center mb-4 shadow-sm`}>
+                <div
+                  className={`w-14 h-14 ${stat.bg} rounded-2xl flex items-center justify-center mb-4 shadow-sm`}
+                >
                   {stat.icon}
                 </div>
-                <p className="text-3xl font-extrabold text-slate-900 mb-1">{stat.number}</p>
-                <p className="text-sm font-medium text-slate-500">{stat.label}</p>
+                <p className="text-3xl font-extrabold text-slate-900 mb-1">
+                  {stat.number}
+                </p>
+                <p className="text-sm font-medium text-slate-500">
+                  {stat.label}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -237,7 +243,7 @@ export default function Home() {
             className="text-center max-w-2xl mx-auto mb-16"
           >
             <h2 className="text-3xl font-bold text-slate-900 mb-4">
-              Why Choose SmileCare?
+              Why Choose SDC?
             </h2>
             <p className="text-slate-600">
               We combine expertise with empathy to provide you the best dental
@@ -390,7 +396,14 @@ export default function Home() {
         <DialogContent className="sm:max-w-lg p-0 overflow-hidden rounded-3xl border-0 shadow-2xl">
           {/* Header */}
           <div className="bg-gradient-to-br from-primary to-accent p-7 text-center text-white relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", backgroundSize: "24px 24px" }} />
+            <div
+              className="absolute inset-0 opacity-10"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
+                backgroundSize: "24px 24px",
+              }}
+            />
             <div className="relative z-10">
               <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/30">
                 <HeartHandshake className="w-7 h-7 text-white" />
@@ -407,9 +420,13 @@ export default function Home() {
           <div className="p-6 space-y-5 bg-white">
             {/* UPI ID Display */}
             <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4">
-              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">UPI ID</p>
+              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
+                UPI ID
+              </p>
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xl font-extrabold text-slate-900 tracking-tight">{UPI_ID}</p>
+                <p className="text-xl font-extrabold text-slate-900 tracking-tight">
+                  {UPI_ID}
+                </p>
                 <motion.button
                   type="button"
                   onClick={copyUpiId}
@@ -422,9 +439,13 @@ export default function Home() {
                   }`}
                 >
                   {upiCopied ? (
-                    <><CheckCheck className="w-4 h-4" /> Copied!</>
+                    <>
+                      <CheckCheck className="w-4 h-4" /> Copied!
+                    </>
                   ) : (
-                    <><Copy className="w-4 h-4" /> Copy</>
+                    <>
+                      <Copy className="w-4 h-4" /> Copy
+                    </>
                   )}
                 </motion.button>
               </div>
@@ -446,7 +467,9 @@ export default function Home() {
                     onClick={() => openUpiPayment(amt)}
                     className="py-4 rounded-2xl bg-primary text-white font-bold text-lg shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors flex flex-col items-center gap-0.5"
                   >
-                    <span className="text-xs font-semibold opacity-75">Donate</span>
+                    <span className="text-xs font-semibold opacity-75">
+                      Donate
+                    </span>
                     ₹{amt}
                   </motion.button>
                 ))}
@@ -460,12 +483,17 @@ export default function Home() {
             <div className="border-2 border-dashed border-slate-200 rounded-2xl p-5 flex items-center gap-5">
               <div className="w-20 h-20 bg-slate-100 rounded-xl flex flex-col items-center justify-center shrink-0 border border-slate-200">
                 <QrCode className="w-9 h-9 text-slate-400 mb-1" />
-                <span className="text-xs text-slate-400 font-medium">QR Code</span>
+                <span className="text-xs text-slate-400 font-medium">
+                  QR Code
+                </span>
               </div>
               <div>
-                <p className="font-bold text-slate-800 mb-0.5">Scan &amp; Pay</p>
+                <p className="font-bold text-slate-800 mb-0.5">
+                  Scan &amp; Pay
+                </p>
                 <p className="text-sm text-slate-500">
-                  Scan the QR code with any UPI app — Google Pay, PhonePe, Paytm, BHIM &amp; more.
+                  Scan the QR code with any UPI app — Google Pay, PhonePe,
+                  Paytm, BHIM &amp; more.
                 </p>
               </div>
             </div>
@@ -474,7 +502,9 @@ export default function Home() {
             <div className="flex items-start gap-3 bg-green-50 border border-green-100 rounded-2xl p-4">
               <ShieldCheck className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
               <p className="text-sm text-green-800 font-medium">
-                <span className="font-bold">100% transparent.</span> Every rupee you donate directly funds free or subsidised dental treatments for patients who cannot afford care.
+                <span className="font-bold">100% transparent.</span> Every rupee
+                you donate directly funds free or subsidised dental treatments
+                for patients who cannot afford care.
               </p>
             </div>
           </div>

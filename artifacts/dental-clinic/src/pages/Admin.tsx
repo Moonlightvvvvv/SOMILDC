@@ -91,7 +91,7 @@ export default function Admin() {
               <Lock className="w-7 h-7 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-white mb-1">Admin Panel</h1>
-            <p className="text-slate-400 text-sm">SmileCare Dental Clinic</p>
+            <p className="text-slate-400 text-sm">Somil Dental Clinic</p>
           </div>
 
           <form onSubmit={handleLogin} className="p-8 space-y-5">
