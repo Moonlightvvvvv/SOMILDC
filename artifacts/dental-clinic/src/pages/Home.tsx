@@ -391,6 +391,69 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* Daily Updates Section */}
+      {updates.length > 0 && (
+        <section className="py-16 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5 }}
+              className="text-center mb-10"
+            >
+              <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 text-primary font-semibold text-sm px-4 py-2 rounded-full mb-4">
+                <BadgeCheck className="w-4 h-4" /> Live Updates
+              </div>
+              <h2 className="text-3xl font-bold text-slate-900 mb-3">Daily Updates</h2>
+              <p className="text-slate-500">See what our team has been doing — updated daily.</p>
+            </motion.div>
+
+            <div className="space-y-4">
+              {updates.map((update, idx) => {
+                const dateLabel = new Date(update.date + "T00:00:00").toLocaleDateString("en-IN", {
+                  weekday: "long", day: "numeric", month: "long", year: "numeric",
+                });
+                return (
+                  <motion.div
+                    key={update.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    whileHover={{ y: -3 }}
+                    className="bg-slate-50 border border-slate-100 rounded-2xl p-6 hover:shadow-md hover:border-blue-100 transition-all"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                      <p className="text-sm font-semibold text-primary">{dateLabel}</p>
+                      {idx === 0 && (
+                        <span className="text-xs bg-green-100 text-green-700 font-bold px-2.5 py-1 rounded-full">Latest</span>
+                      )}
+                    </div>
+                    <p className="text-slate-700 text-lg leading-relaxed mb-4">
+                      Today we treated{" "}
+                      <span className="text-2xl font-extrabold text-primary">{update.patients}</span>{" "}
+                      patients and performed{" "}
+                      <span className="font-bold text-slate-900">{update.treatments}</span>.
+                    </p>
+                    {update.notes && (
+                      <p className="text-slate-500 text-sm border-t border-slate-200 pt-3 mt-3 italic">
+                        {update.notes}
+                      </p>
+                    )}
+                    <div className="flex items-center gap-4 mt-4">
+                      <div className="flex items-center gap-1.5 bg-blue-50 text-primary text-sm font-semibold px-3 py-1.5 rounded-full border border-blue-100">
+                        <Users className="w-3.5 h-3.5" /> {update.patients} Patients
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Donation Dialog — UPI Payment */}
       <Dialog open={isDonationOpen} onOpenChange={setIsDonationOpen}>
         <DialogContent className="sm:max-w-lg p-0 overflow-hidden rounded-3xl border-0 shadow-2xl">

@@ -64,7 +64,7 @@ export const TREATMENTS = [
   {
     id: "whitening",
     name: "Teeth Whitening",
-    price: 500,
+    price: 3000,
     description: "Advanced bleaching for a brighter, confident smile.",
     icon: "Sun",
   },
@@ -95,6 +95,14 @@ export const TREATMENTS = [
     price: 300,
     description: "Specialized, gentle dental care for children.",
     icon: "Baby",
+  },
+
+  {
+    id: "dentures and rpd",
+    name: "Dentures And RPD ",
+    price: 1500,
+    description: "Removable bridge replacing missing teeth and gaps.",
+    icon: "Gums",
   },
 ];
 
