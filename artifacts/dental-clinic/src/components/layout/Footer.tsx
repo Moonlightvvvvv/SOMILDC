@@ -42,7 +42,7 @@ export function Footer() {
                 <FaLinkedinIn className="w-4 h-4" />
               </a>
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/persom_il10?igsh=YTBsdmtyYzBmZ3M4"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
