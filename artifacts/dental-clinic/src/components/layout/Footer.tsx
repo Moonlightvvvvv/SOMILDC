@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { CLINIC_INFO } from "@/data/constants";
 import { MapPin, Phone, Mail, Clock, Heart } from "lucide-react";
+import { FaFacebook, FaLinkedinIn, FaInstagram, FaEnvelope } from "react-icons/fa";
 
 export function Footer() {
   return (
@@ -22,13 +23,40 @@ export function Footer() {
               Providing world-class dental care with a gentle touch. Your smile is our top priority.
             </p>
             <div className="flex gap-4">
-              {/* Social placeholders */}
-              <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors cursor-pointer">
-                <span className="font-bold">f</span>
-              </div>
-              <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors cursor-pointer">
-                <span className="font-bold">in</span>
-              </div>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <FaFacebook className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <FaLinkedinIn className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <FaInstagram className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${CLINIC_INFO.email}`}
+                aria-label="Email"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+              >
+                <FaEnvelope className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
