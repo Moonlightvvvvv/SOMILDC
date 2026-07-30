@@ -1,6 +1,9 @@
 modules = ["nodejs-20", "web", "bash"]
 
 [[artifacts]]
+id = "artifacts/dental-clinic"
+
+[[artifacts]]
 id = "artifacts/api-server"
 
 [[artifacts]]
@@ -17,6 +20,27 @@ env = { "CI" = "true" }
 [workflows]
 runButton = "Project"
 
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Dental Clinic"
+
+[[workflows.workflow]]
+name = "Dental Clinic"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=5173 BASE_PATH=/ pnpm --filter @workspace/dental-clinic run dev"
+waitForPort = 5173
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [agent]
 stack = "PNPM_WORKSPACE"
 expertMode = true
@@ -27,3 +51,7 @@ timeoutMs = 20000
 
 [nix]
 channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]

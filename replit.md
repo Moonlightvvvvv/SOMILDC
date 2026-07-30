@@ -4,6 +4,31 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Running the App
+
+The main app is **Dental Clinic** (`artifacts/dental-clinic`) — a React/Vite PWA for Somil Dental Clinic.
+
+- **Workflow**: `Dental Clinic` — runs `PORT=5173 BASE_PATH=/ pnpm --filter @workspace/dental-clinic run dev`
+- **Dev server**: Vite on port 5173
+
+### Firebase Configuration
+
+All Firebase env vars are stored in Replit's shared environment (set via `setEnvVars`):
+
+| Variable | Purpose |
+|---|---|
+| `VITE_FIREBASE_API_KEY` | Firebase API key |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Auth domain (`somil-dental-clinic.firebaseapp.com`) |
+| `VITE_FIREBASE_PROJECT_ID` | Project ID (`somil-dental-clinic`) |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Storage bucket |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Messaging sender ID |
+| `VITE_FIREBASE_APP_ID` | App ID |
+| `VITE_FIREBASE_MEASUREMENT_ID` | Analytics measurement ID |
+
+Firebase config lives in `artifacts/dental-clinic/src/lib/firebase.ts`. It uses Auth, Firestore, Storage, and Analytics.
+
+All Firestore service logic is under `artifacts/dental-clinic/src/lib/services/`.
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
