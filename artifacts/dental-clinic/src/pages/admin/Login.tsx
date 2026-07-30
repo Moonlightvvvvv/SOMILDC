@@ -1,8 +1,28 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/context/AuthContext";
 import { motion } from "framer-motion";
-import { Lock, Mail, ArrowRight } from "lucide-react";
+import { Lock, Mail, ArrowRight, AlertCircle } from "lucide-react";
+
+/** Converts Firebase Auth error codes into readable messages */
+function friendlyAuthError(code: string): string {
+  switch (code) {
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Invalid email or password. Please check your credentials.";
+    case "auth/too-many-requests":
+      return "Too many failed attempts. Please wait a moment and try again.";
+    case "auth/network-request-failed":
+      return "Network error. Please check your internet connection.";
+    case "auth/user-disabled":
+      return "This account has been disabled. Contact support.";
+    case "auth/invalid-email":
+      return "Invalid email address format.";
+    default:
+      return "Sign-in failed. Please check your credentials and try again.";
+  }
+}
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -12,10 +32,14 @@ export default function Login() {
   const { signIn, user } = useAuth();
   const [, setLocation] = useLocation();
 
-  if (user) {
-    setLocation("/admin");
-    return null;
-  }
+  // Redirect if already logged in (useEffect avoids setState-during-render)
+  useEffect(() => {
+    if (user) {
+      setLocation("/admin");
+    }
+  }, [user, setLocation]);
+
+  if (user) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,7 +49,8 @@ export default function Login() {
       await signIn(email, password);
       setLocation("/admin");
     } catch (err: any) {
-      setError(err.message || "Failed to sign in. Check your credentials.");
+      const code: string = err?.code ?? "";
+      setError(friendlyAuthError(code));
     } finally {
       setLoading(false);
     }
@@ -33,7 +58,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden"
@@ -49,11 +74,12 @@ export default function Login() {
         <div className="p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
             {error && (
-              <div className="p-4 bg-red-50 text-red-600 text-sm rounded-xl border border-red-100">
-                {error}
+              <div className="flex items-start gap-3 p-4 bg-red-50 text-red-700 text-sm rounded-xl border border-red-100">
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                <span>{error}</span>
               </div>
             )}
-            
+
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-700">Email Address</label>
               <div className="relative">
@@ -61,6 +87,7 @@ export default function Login() {
                 <input
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
@@ -76,6 +103,7 @@ export default function Login() {
                 <input
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
@@ -89,8 +117,17 @@ export default function Login() {
               disabled={loading}
               className="w-full py-4 px-6 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold transition-all shadow-lg shadow-primary/20 disabled:opacity-70 flex items-center justify-center gap-2"
             >
-              {loading ? "Signing In..." : "Sign In to Dashboard"}
-              {!loading && <ArrowRight className="w-5 h-5" />}
+              {loading ? (
+                <span className="flex items-center gap-2">
+                  <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Signing in…
+                </span>
+              ) : (
+                <>
+                  Sign In to Dashboard
+                  <ArrowRight className="w-5 h-5" />
+                </>
+              )}
             </button>
           </form>
         </div>

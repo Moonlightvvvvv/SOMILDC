@@ -33,16 +33,28 @@ export async function getTreatmentRecords(
   patientId?: string,
   branchId?: string
 ): Promise<TreatmentRecord[]> {
-  let q;
+  // Avoid composite index: when filtering by a field, skip orderBy and sort client-side
+  let records: TreatmentRecord[];
+
   if (patientId) {
-    q = query(collection(db, COL), where("patientId", "==", patientId), orderBy("createdAt", "desc"));
-  } else if (branchId) {
-    q = query(collection(db, COL), where("branchId", "==", branchId), orderBy("createdAt", "desc"));
+    const q = query(collection(db, COL), where("patientId", "==", patientId));
+    const snap = await getDocs(q);
+    records = snap.docs.map((d) => ({ id: d.id, ...d.data() } as TreatmentRecord));
   } else {
-    q = query(collection(db, COL), orderBy("createdAt", "desc"));
+    const q = query(collection(db, COL), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    records = snap.docs.map((d) => ({ id: d.id, ...d.data() } as TreatmentRecord));
+    if (branchId) records = records.filter((r) => r.branchId === branchId);
+    return records;
   }
-  const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as TreatmentRecord));
+
+  // Sort client-side
+  records.sort((a, b) => {
+    const aTime = (a.createdAt as any)?.seconds ?? 0;
+    const bTime = (b.createdAt as any)?.seconds ?? 0;
+    return bTime - aTime;
+  });
+  return records;
 }
 
 export async function getTreatmentRecord(id: string): Promise<TreatmentRecord | null> {

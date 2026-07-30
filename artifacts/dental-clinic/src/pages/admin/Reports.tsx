@@ -68,10 +68,10 @@ export default function Reports() {
     }
   };
 
-  const handleDelete = async (id: string, fileUrl: string) => {
+  const handleDelete = async (id: string, storagePath?: string) => {
     if (!confirm("Delete this report permanently?")) return;
     try {
-      await deleteReport(id, fileUrl);
+      await deleteReport(id, storagePath);
       loadData();
     } catch (err) {
       console.error(err);
@@ -148,7 +148,7 @@ export default function Reports() {
                     <Download className="w-4 h-4" /> View/Download
                   </a>
                   <button 
-                    onClick={() => handleDelete(report.id!, report.fileUrl)}
+                    onClick={() => handleDelete(report.id!, report.storagePath)}
                     className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors shrink-0"
                     title="Delete"
                   >

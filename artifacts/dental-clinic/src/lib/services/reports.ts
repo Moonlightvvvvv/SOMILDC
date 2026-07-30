@@ -27,10 +27,9 @@ export async function uploadReport(
   type: Report["type"],
   notes?: string
 ): Promise<Report> {
-  const storageRef = ref(
-    storage,
-    `reports/${patientId}/${Date.now()}_${file.name}`
-  );
+  // Store the storage path so we can delete the file later
+  const storagePath = `reports/${patientId}/${Date.now()}_${file.name}`;
+  const storageRef = ref(storage, storagePath);
   await uploadBytes(storageRef, file);
   const fileUrl = await getDownloadURL(storageRef);
 
@@ -40,6 +39,7 @@ export async function uploadReport(
     type,
     fileName: file.name,
     fileUrl,
+    storagePath,
     fileSize: file.size,
     notes,
     uploadedAt: serverTimestamp() as any,
@@ -50,13 +50,16 @@ export async function uploadReport(
 }
 
 export async function getPatientReports(patientId: string): Promise<Report[]> {
-  const q = query(
-    collection(db, COL),
-    where("patientId", "==", patientId),
-    orderBy("uploadedAt", "desc")
-  );
+  // Avoid composite index: use only where, sort client-side
+  const q = query(collection(db, COL), where("patientId", "==", patientId));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Report));
+  const reports = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Report));
+  reports.sort((a, b) => {
+    const aTime = (a.uploadedAt as any)?.seconds ?? 0;
+    const bTime = (b.uploadedAt as any)?.seconds ?? 0;
+    return bTime - aTime;
+  });
+  return reports;
 }
 
 export async function getAllReports(): Promise<Report[]> {
@@ -67,13 +70,15 @@ export async function getAllReports(): Promise<Report[]> {
 
 export async function deleteReport(
   id: string,
-  fileUrl: string
+  storagePath?: string
 ): Promise<void> {
   await deleteDoc(doc(db, COL, id));
-  try {
-    const storageRef = ref(storage, fileUrl);
-    await deleteObject(storageRef);
-  } catch {
-    // File may not exist in storage
+  if (storagePath) {
+    try {
+      const storageRef = ref(storage, storagePath);
+      await deleteObject(storageRef);
+    } catch {
+      // File may already be gone
+    }
   }
 }

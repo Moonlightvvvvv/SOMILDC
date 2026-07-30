@@ -34,21 +34,24 @@ export async function addPayment(
 }
 
 export async function getPayments(branchId?: string): Promise<Payment[]> {
-  const q = branchId
-    ? query(collection(db, COL), where("branchId", "==", branchId), orderBy("createdAt", "desc"))
-    : query(collection(db, COL), orderBy("createdAt", "desc"));
+  // Avoid composite index: fetch all ordered, filter client-side
+  const q = query(collection(db, COL), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Payment));
+  const all = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Payment));
+  return branchId ? all.filter((p) => p.branchId === branchId) : all;
 }
 
 export async function getPatientPayments(patientId: string): Promise<Payment[]> {
-  const q = query(
-    collection(db, COL),
-    where("patientId", "==", patientId),
-    orderBy("createdAt", "desc")
-  );
+  // Avoid composite index: use only where, sort client-side
+  const q = query(collection(db, COL), where("patientId", "==", patientId));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Payment));
+  const payments = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Payment));
+  payments.sort((a, b) => {
+    const aTime = (a.createdAt as any)?.seconds ?? 0;
+    const bTime = (b.createdAt as any)?.seconds ?? 0;
+    return bTime - aTime;
+  });
+  return payments;
 }
 
 export async function updatePayment(id: string, data: Partial<Payment>): Promise<void> {

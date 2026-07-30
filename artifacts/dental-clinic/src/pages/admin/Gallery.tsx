@@ -51,10 +51,10 @@ export default function Gallery() {
     }
   };
 
-  const handleDelete = async (id: string, imageUrl: string) => {
+  const handleDelete = async (id: string, storagePath?: string) => {
     if (!confirm("Delete this image?")) return;
     try {
-      await deleteGalleryItem(id, imageUrl);
+      await deleteGalleryItem(id, storagePath);
       loadData();
     } catch (err) {
       console.error(err);
@@ -105,7 +105,7 @@ export default function Gallery() {
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-4">
                   <div className="flex justify-end">
                     <button 
-                      onClick={() => handleDelete(item.id!, item.imageUrl)}
+                      onClick={() => handleDelete(item.id!, item.storagePath)}
                       className="p-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors"
                       title="Delete Image"
                     >

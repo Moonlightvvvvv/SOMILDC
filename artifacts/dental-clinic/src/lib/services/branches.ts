@@ -4,17 +4,16 @@ import {
   getDocs,
   doc,
   updateDoc,
-  setDoc,
+  deleteDoc,
   query,
   orderBy,
-  serverTimestamp,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import type { Branch } from "@/types";
 
 const COL = "branches";
 
-// Seed default branches if none exist
+/** Seeds two default branches if the collection is empty */
 export async function seedDefaultBranches(): Promise<void> {
   const snap = await getDocs(collection(db, COL));
   if (snap.size > 0) return;
@@ -45,18 +44,19 @@ export async function seedDefaultBranches(): Promise<void> {
 }
 
 export async function getBranches(): Promise<Branch[]> {
-  const q = query(collection(db, COL));
-  const snap = await getDocs(q);
+  const snap = await getDocs(collection(db, COL));
   return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Branch));
 }
 
-export async function addBranch(
-  data: Omit<Branch, "id">
-): Promise<string> {
+export async function addBranch(data: Omit<Branch, "id">): Promise<string> {
   const ref = await addDoc(collection(db, COL), data);
   return ref.id;
 }
 
 export async function updateBranch(id: string, data: Partial<Branch>): Promise<void> {
   await updateDoc(doc(db, COL, id), data);
+}
+
+export async function deleteBranch(id: string): Promise<void> {
+  await deleteDoc(doc(db, COL, id));
 }

@@ -114,6 +114,8 @@ export interface Report {
   type: "pdf" | "xray" | "image" | "prescription" | "treatment-plan";
   fileName: string;
   fileUrl: string;
+  /** Storage path used for deletion — e.g. "reports/{patientId}/{timestamp}_{filename}" */
+  storagePath?: string;
   fileSize?: number;
   uploadedAt?: Timestamp;
   notes?: string;
@@ -124,6 +126,8 @@ export interface GalleryItem {
   title: string;
   category: "before-after" | "clinic" | "certificate" | "team";
   imageUrl: string;
+  /** Storage path used for deletion — e.g. "gallery/{category}/{timestamp}_{filename}" */
+  storagePath?: string;
   caption?: string;
   uploadedAt?: Timestamp;
 }

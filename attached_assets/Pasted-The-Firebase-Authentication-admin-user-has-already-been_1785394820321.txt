@@ -1,0 +1,56 @@
+The Firebase Authentication admin user has already been created manually.
+
+Please make the entire authentication and admin system work correctly.
+
+Requirements:
+
+1. Use Firebase Authentication (Email & Password).
+2. Allow login only for authorized admin users.
+3. After successful login, redirect to the Admin Dashboard.
+4. Persist login sessions using Firebase Auth.
+5. Protect all admin routes so unauthenticated users cannot access them.
+6. Show proper loading states while checking authentication.
+7. Show user-friendly error messages for invalid credentials or network issues.
+8. Add logout functionality.
+9. Use Firestore for all application data (appointments, patients, reports, treatments, payments, doctors, services, reviews, settings, branches, etc.).
+10. Create all required Firestore collections automatically if they don't exist where appropriate.
+11. Ensure Firestore reads/writes work correctly with the current Firebase configuration.
+12. Ensure Firebase Storage uploads/downloads work correctly for reports, prescriptions, and gallery images.
+13. Fix every broken Firebase integration, authentication issue, Firestore issue, Storage issue, routing issue, and permission issue.
+14. Make the Admin Panel fully functional:
+    - Dashboard
+    - Patients
+    - Appointments
+    - Treatments
+    - Reports
+    - Payments
+    - Doctors
+    - Services
+    - Gallery
+    - Reviews
+    - Settings
+    - Branches
+15. Make all CRUD operations (Create, Read, Update, Delete) work correctly.
+16. Add proper validation to all forms.
+17. Handle loading, empty, and error states throughout the application.
+18. Keep the code modular, reusable, scalable, and production-ready.
+19. Do not remove or break existing functionality unless necessary to fix bugs.
+20. Use clean TypeScript, reusable components, and proper folder structure.
+21. Ensure the application works correctly in both development and production.
+22. Verify the entire application after changes and fix any remaining errors or console warnings.
+23. Do not use mock data or hardcoded values where Firestore should be used.
+24. Ensure all pages are responsive on desktop, tablet, and mobile.
+25. Prepare the architecture for future WhatsApp reminders, notifications, and additional clinic branches without requiring major refactoring.
+
+Finally, perform a complete end-to-end test of:
+- Admin Login
+- Dashboard
+- Firestore CRUD
+- Storage Uploads
+- Navigation
+- Protected Routes
+- Appointment Booking
+- Reports Upload
+- Patient Management
+
+Fix every issue you find before considering the task complete.

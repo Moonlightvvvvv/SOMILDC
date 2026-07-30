@@ -23,6 +23,7 @@ import Doctors from "@/pages/admin/Doctors";
 import Reports from "@/pages/admin/Reports";
 import Gallery from "@/pages/admin/Gallery";
 import Reviews from "@/pages/admin/Reviews";
+import Branches from "@/pages/admin/Branches";
 import Settings from "@/pages/admin/Settings";
 
 function NotFound() {
@@ -70,6 +71,7 @@ function AppContent() {
               <Route path="/admin/reports" component={Reports} />
               <Route path="/admin/gallery" component={Gallery} />
               <Route path="/admin/reviews" component={Reviews} />
+              <Route path="/admin/branches" component={Branches} />
               <Route path="/admin/settings" component={Settings} />
               <Route component={NotFound} />
             </Switch>

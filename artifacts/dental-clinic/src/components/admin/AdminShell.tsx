@@ -15,7 +15,7 @@ import {
   LogOut,
   Menu,
   Stethoscope,
-  Building
+  Building2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -29,12 +29,13 @@ const navItems = [
   { href: "/admin/reports", label: "Reports", icon: Stethoscope },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
   { href: "/admin/reviews", label: "Reviews", icon: Star },
+  { href: "/admin/branches", label: "Branches", icon: Building2 },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const [location, setLocation] = useLocation();
-  const { signOut } = useAuth();
+  const { signOut, user } = useAuth();
   const { branches, selectedBranch, setSelectedBranch } = useBranch();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -42,6 +43,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     await signOut();
     setLocation("/admin/login");
   };
+
+  /** Returns true if the current route matches this nav item */
+  const isActive = (href: string) =>
+    href === "/admin" ? location === "/admin" : location.startsWith(href);
 
   const SidebarContent = () => (
     <div className="flex h-full flex-col bg-white border-r border-slate-200">
@@ -56,31 +61,34 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       <nav className="flex-1 space-y-1 px-4 py-4 overflow-y-auto">
         {navItems.map((item) => {
-          const isActive = location === item.href;
+          const active = isActive(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setIsMobileOpen(false)}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                isActive
+                active
                   ? "bg-primary/10 text-primary"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
               }`}
             >
-              <item.icon className={`h-4 w-4 ${isActive ? "text-primary" : "text-slate-400"}`} />
+              <item.icon className={`h-4 w-4 ${active ? "text-primary" : "text-slate-400"}`} />
               {item.label}
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-200">
+      <div className="p-4 border-t border-slate-200 space-y-1">
+        {user?.email && (
+          <div className="px-3 py-2 text-xs text-slate-500 truncate">{user.email}</div>
+        )}
         <button
           onClick={handleSignOut}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-red-600 transition-colors"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors"
         >
-          <LogOut className="h-4 w-4 text-slate-400 group-hover:text-red-600" />
+          <LogOut className="h-4 w-4" />
           Sign Out
         </button>
       </div>
@@ -129,35 +137,35 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <Menu className="h-5 w-5" />
             </button>
             <h1 className="text-lg font-semibold text-slate-800 capitalize hidden sm:block">
-              {location === '/admin' ? 'Dashboard' : location.split('/').pop()?.replace('-', ' ')}
+              {navItems.find((n) => isActive(n.href))?.label ?? "Admin"}
             </h1>
           </div>
 
           {/* Branch Selector */}
-          <div className="flex items-center gap-2 relative group">
-            <Building className="h-4 w-4 text-slate-400" />
-            <select
-              value={selectedBranch?.id || ""}
-              onChange={(e) => {
-                const b = branches.find((br) => br.id === e.target.value);
-                if (b) setSelectedBranch(b);
-              }}
-              className="appearance-none bg-transparent text-sm font-medium text-slate-700 outline-none pr-4 cursor-pointer hover:text-primary transition-colors focus:ring-0 border-none py-1"
-            >
-              {branches.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          {branches.length > 0 && (
+            <div className="flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-slate-400 hidden sm:block" />
+              <select
+                value={selectedBranch?.id ?? ""}
+                onChange={(e) => {
+                  const b = branches.find((br) => br.id === e.target.value);
+                  if (b) setSelectedBranch(b);
+                }}
+                className="appearance-none bg-transparent text-sm font-medium text-slate-700 outline-none pr-4 cursor-pointer hover:text-primary transition-colors focus:ring-0 border-none py-1 max-w-[160px] truncate"
+              >
+                {branches.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </header>
 
         {/* Main Content */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto max-w-6xl">
-            {children}
-          </div>
+          <div className="mx-auto max-w-6xl">{children}</div>
         </main>
       </div>
     </div>

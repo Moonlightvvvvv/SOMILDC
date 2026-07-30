@@ -17,6 +17,15 @@ import type { Appointment, AppointmentStatus } from "@/types";
 
 const COL = "appointments";
 
+/** Returns today's date in local time as YYYY-MM-DD */
+function getLocalToday(): string {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 export async function addAppointment(
   data: Omit<Appointment, "id" | "createdAt" | "updatedAt">
 ): Promise<string> {
@@ -30,24 +39,21 @@ export async function addAppointment(
 }
 
 export async function getAppointments(branchId?: string): Promise<Appointment[]> {
-  let q = branchId
-    ? query(collection(db, COL), where("branchId", "==", branchId), orderBy("createdAt", "desc"))
-    : query(collection(db, COL), orderBy("createdAt", "desc"));
+  // Use only orderBy (no compound where+orderBy) to avoid composite index requirement.
+  // Filter by branchId client-side when needed.
+  const q = query(collection(db, COL), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
+  const all = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
+  return branchId ? all.filter((a) => a.branchId === branchId) : all;
 }
 
 export async function getTodaysAppointments(branchId?: string): Promise<Appointment[]> {
-  const today = new Date().toISOString().split("T")[0];
-  let q = branchId
-    ? query(
-        collection(db, COL),
-        where("date", "==", today),
-        where("branchId", "==", branchId)
-      )
-    : query(collection(db, COL), where("date", "==", today));
+  const today = getLocalToday();
+  // Query by date only (no orderBy on different field)
+  const q = query(collection(db, COL), where("date", "==", today));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
+  const all = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Appointment));
+  return branchId ? all.filter((a) => a.branchId === branchId) : all;
 }
 
 export async function getAppointment(id: string): Promise<Appointment | null> {

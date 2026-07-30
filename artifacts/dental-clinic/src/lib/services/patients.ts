@@ -7,7 +7,6 @@ import {
   updateDoc,
   deleteDoc,
   query,
-  where,
   orderBy,
   serverTimestamp,
 } from "firebase/firestore";
@@ -28,11 +27,11 @@ export async function addPatient(
 }
 
 export async function getPatients(branchId?: string): Promise<Patient[]> {
-  const q = branchId
-    ? query(collection(db, COL), where("branchId", "==", branchId), orderBy("createdAt", "desc"))
-    : query(collection(db, COL), orderBy("createdAt", "desc"));
+  // Avoid composite index: fetch all ordered, filter client-side
+  const q = query(collection(db, COL), orderBy("createdAt", "desc"));
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as Patient));
+  const all = snap.docs.map((d) => ({ id: d.id, ...d.data() } as Patient));
+  return branchId ? all.filter((p) => p.branchId === branchId) : all;
 }
 
 export async function getPatient(id: string): Promise<Patient | null> {
@@ -53,7 +52,6 @@ export async function deletePatient(id: string): Promise<void> {
 }
 
 export async function searchPatients(term: string): Promise<Patient[]> {
-  // Basic search by mobile (exact) — client-side name filtering
   const all = await getPatients();
   const lower = term.toLowerCase();
   return all.filter(
