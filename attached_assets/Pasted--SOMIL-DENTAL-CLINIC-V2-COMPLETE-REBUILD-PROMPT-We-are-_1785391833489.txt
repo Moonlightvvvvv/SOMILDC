@@ -1,0 +1,361 @@
+🚀 SOMIL DENTAL CLINIC V2 - COMPLETE REBUILD PROMPT
+
+We are NOT making a new project from scratch conceptually. We are rebuilding the existing Somil Dental Clinic website into a scalable, production-ready application while preserving the clinic's branding and content.
+
+Objective
+
+Transform the existing website into a full Dental Clinic Management System with:
+
+Premium responsive frontend
+Modern Admin Panel
+Firebase Authentication
+Firestore Database
+Firebase Storage
+Progressive Web App (PWA)
+Multi-branch support
+Future-ready architecture
+Clean reusable code
+Component-based structure
+TypeScript
+Tailwind CSS
+Responsive on every device
+IMPORTANT
+
+⚠️ DO NOT BREAK EXISTING FEATURES.
+
+Instead,
+
+Refactor them.
+Improve them.
+Modernize them.
+Make everything reusable.
+Create a NEW Git Branch
+
+Create a brand-new feature branch.
+
+DO NOT work directly on main.
+
+The branch name will be provided later.
+
+Tech Stack
+React
+TypeScript
+Vite
+TailwindCSS
+Firebase Authentication
+Firestore
+Firebase Storage
+React Router
+Framer Motion
+React Hook Form
+Zod Validation
+Firestore
+
+Everything must use Firestore.
+
+No dummy JSON.
+
+No hardcoded data.
+
+Collections should include:
+
+users
+patients
+appointments
+branches
+treatments
+reports
+payments
+services
+doctors
+reviews
+gallery
+notifications
+settings
+admins
+
+Use proper document relationships and scalable data models.
+
+Branch Management
+
+Support multiple clinic branches.
+
+Current branches:
+
+Branch 1
+
+Existing Clinic
+
+Branch 2
+
+Chamber
+(Address will be provided later.)
+
+Every appointment, patient, report, and payment should belong to a selected branch.
+
+Admin should be able to filter by branch.
+
+Admin Panel
+
+Create a professional admin dashboard.
+
+Dashboard should display:
+
+Today's Appointments
+Upcoming Appointments
+Total Patients
+New Patients
+Active Treatments
+Revenue Overview
+Pending Payments
+Follow-up Patients
+Branch Analytics
+Monthly Charts
+Appointment Management
+
+Admin can:
+
+View bookings
+Confirm
+Reject
+Cancel
+Reschedule
+Assign doctor
+Assign branch
+Update appointment status
+
+Statuses:
+
+Pending
+
+Confirmed
+
+Completed
+
+Cancelled
+
+No Show
+
+In Treatment
+
+Patient Management
+
+Every patient must have a complete profile.
+
+Include:
+
+Name
+Mobile
+Email
+DOB
+Gender
+Address
+Medical History
+Allergies
+Previous Visits
+Notes
+Reports
+Prescriptions
+Reports Module
+
+Patients should have reports.
+
+Upload:
+
+PDF
+X-Ray
+Images
+Prescriptions
+Treatment Plans
+
+Store files in Firebase Storage.
+
+Metadata in Firestore.
+
+Treatment Tracking
+
+Track complete treatments.
+
+Each treatment includes:
+
+Treatment Name
+Doctor
+Branch
+Total Cost
+Paid Amount
+Remaining Amount
+Sessions
+Completed Sessions
+Next Visit
+Notes
+Payment Management
+
+Store:
+
+Advance Payment
+Remaining Amount
+Payment History
+Payment Method
+Invoice Number
+Payment Status
+Reminder System
+
+Create reminder architecture.
+
+Store reminders in Firestore.
+
+Examples:
+
+Next Appointment
+Medicine Reminder
+Cleaning Reminder
+RCT Session Reminder
+
+Currently,
+
+DO NOT integrate WhatsApp API.
+
+Instead,
+
+Design the system so that WhatsApp integration can be plugged in later without changing the database structure.
+
+Notifications
+
+Create notification architecture.
+
+Support future:
+
+Push Notifications
+WhatsApp
+SMS
+Email
+
+Currently store notifications in Firestore.
+
+Doctors Module
+
+Manage:
+
+Doctor Profile
+Qualification
+Experience
+Available Days
+Time Slots
+Leave Dates
+Gallery
+
+Admin can upload:
+
+Before / After Images
+Clinic Images
+Certificates
+
+Store in Firebase Storage.
+
+Reviews
+
+Manage Google Reviews manually for now.
+
+Admin should:
+
+Add
+Edit
+Delete
+
+Future support:
+
+Google Reviews API.
+
+Website CMS
+
+Everything should be editable from Admin.
+
+Examples:
+
+Hero Section
+Services
+About
+FAQ
+Contact Details
+Timings
+Branch Details
+Offers
+Testimonials
+
+No hardcoded website content.
+
+PWA
+
+Convert website into a Progressive Web App.
+
+Features:
+
+Install on Android
+Install on Desktop
+Splash Screen
+Offline Support
+App Icon
+Manifest
+Service Worker
+
+The website should feel like a native app.
+
+Future Patient Portal
+
+Prepare architecture for future login.
+
+Patients should eventually be able to:
+
+View appointments
+View reports
+Download prescriptions
+Track treatments
+Check remaining payment
+Receive reminders
+UI
+
+Create a premium dental clinic experience.
+
+Design should feel like:
+
+Apple
+Minimal
+Clean
+White
+Blue accents
+Soft shadows
+Rounded corners
+Smooth animations
+
+Avoid clutter.
+
+Maintain consistent spacing, typography, and accessibility.
+
+Performance
+Lazy Loading
+Code Splitting
+Image Optimization
+Firestore Pagination
+Loading Skeletons
+Error Boundaries
+Proper Toast Notifications
+Code Quality
+
+Use:
+
+Reusable Components
+Custom Hooks
+Services Layer
+Context API (or appropriate state management)
+Utility Functions
+Feature-based folder structure
+
+No duplicate code.
+
+No inline Firestore logic inside UI components.
+
+Keep the project maintainable and scalable.
+
+Final Goal
+
+The rebuilt project should be production-ready, scalable, easy to maintain, and capable of supporting future integrations such as WhatsApp reminders, online payments, analytics, and additional clinic branches without requiring major architectural changes.
